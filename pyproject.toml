@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectorizer"
+version = "0.1.0"
+description = "Local vectorizer that turns flat, outlined character art into layered SVG"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Zsolt Szamosvolgyi" }]
+keywords = ["vectorizer", "svg", "image-tracing", "raster-to-vector", "line-art", "stickers", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+# Tested versions are pinned in requirements.txt.
+dependencies = [
+    "fastapi>=0.168",
+    "mcp>=2.4,<3",
+    "numpy>=2.5,<3",
+    "opencv-python-headless>=5.1,<6",
+    "pillow>=13",
+    "python-multipart>=0.0.37",
+    "scipy>=1.18,<2",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+vectorizer = "vectorizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vectorizer = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "D", "ANN", "SIM", "RUF", "T20"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectorizer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Vectorizer</h1>
+    <span id="file-name"></span>
+    <span id="message" role="status"></span>
+    <button id="open" type="button">Open image</button>
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+  </header>
+  <main>
+    <nav aria-label="Pipeline stages"><ol id="stages"></ol></nav>
+    <section id="center" aria-label="Preview">
+      <div id="viewer" class="checker" tabindex="0" aria-label="Image viewer. Arrow keys pan, plus and minus zoom, 0 fits.">
+        <div id="canvas" hidden>
+          <img id="after" alt="Stage result" draggable="false">
+          <img id="before" alt="Original image" draggable="false">
+          <canvas id="highlight"></canvas>
+        </div>
+        <div id="divider" hidden><span>Original</span><i></i><span>Result</span></div>
+        <div id="busy" role="status"><i></i><span id="busy-text"></span></div>
+        <p id="empty">Drop an image here, or use Open image</p>
+      </div>
+      <div id="toolbar">
+        <button id="fit" type="button">Fit</button>
+        <button id="actual" type="button">100%</button>
+        <output id="zoom">–</output>
+        <label><input id="compare" type="checkbox" checked> Before / after</label>
+        <label id="view-choice" hidden>View <select id="view"></select></label>
+        <span class="spacer"></span>
+        <label>Background
+          <select id="backdrop">
+            <option value="checker">Checkerboard</option>
+            <option value="solid">Solid color</option>
+          </select>
+        </label>
+        <input id="backdrop-color" type="color" value="#2ec27e" aria-label="Background color" hidden>
+      </div>
+    </section>
+    <aside id="panel" aria-label="Stage settings"></aside>
+  </main>
+</body>
+</html>

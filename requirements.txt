@@ -1,0 +1,9 @@
+# Tested runtime versions (Python 3.13). The allowed ranges are in pyproject.toml.
+fastapi==0.168.4
+mcp==2.4.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+python-multipart==0.0.37
+scipy==1.18.1
+uvicorn==0.58.0
